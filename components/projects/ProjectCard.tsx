@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { Project } from "@/types/project";
+import { CountUp } from "@/components/motion/CountUp";
 
 const STATUS_CLASSES = {
   done: "bg-green-50 text-green-700 border-green-200 dark:bg-green-950 dark:text-green-400 dark:border-green-800",
@@ -34,7 +35,7 @@ export function ProjectCard({
   const detailHref = `/${locale}/projects/${slug}`;
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-[var(--border)] overflow-hidden hover:shadow-md transition-shadow bg-white dark:bg-white/[0.02]">
+    <article className="group relative flex flex-col h-full rounded-2xl border border-[var(--border)] overflow-hidden bg-white dark:bg-white/[0.02] transition-[box-shadow,transform] duration-300 hover:shadow-lg hover:-translate-y-0.5 dark:hover:shadow-black/40">
       {/* Cover */}
       <div className="relative aspect-[16/9] bg-gray-100 dark:bg-white/5 overflow-hidden">
         {frontmatter.coverImage ? (
@@ -89,7 +90,7 @@ export function ProjectCard({
             {frontmatter.highlights.slice(0, 3).map((h) => (
               <div key={h.label}>
                 <dd className="text-lg font-bold tracking-tight text-[var(--foreground)] leading-tight">
-                  {h.value}
+                  <CountUp value={h.value} />
                 </dd>
                 <dt className="text-[11px] text-[var(--muted)] leading-snug line-clamp-2">
                   {h.label}
@@ -115,9 +116,10 @@ export function ProjectCard({
         <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 pointer-events-auto">
           <Link
             href={detailHref}
-            className="text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
           >
-            {t("view_project")} →
+            {t("view_project")}
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
 
           {externalLink && (

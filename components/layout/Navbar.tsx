@@ -44,6 +44,13 @@ export function Navbar({ locale }: { locale: Locale }) {
         {t("about")}
       </Link>
       <Link
+        href={`/${locale}/cv`}
+        onClick={() => setOpen(false)}
+        className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+      >
+        {t("cv")}
+      </Link>
+      <Link
         href={`/${locale}/contact`}
         onClick={() => setOpen(false)}
         className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"

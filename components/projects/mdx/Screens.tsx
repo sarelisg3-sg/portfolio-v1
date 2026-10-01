@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Zoomable } from "./Zoomable";
+import { Reveal } from "@/components/motion/Reveal";
 
 /** Row of mobile screens (prototype) — 2 columns on phones, 4 on desktop. */
 export function Screens({
@@ -21,8 +22,8 @@ export function Screens({
   return (
     <figure className="my-10">
       <div className={`grid grid-cols-2 ${colClass} gap-4`}>
-        {items.map((s) => (
-          <div key={s.src} className="flex flex-col gap-2">
+        {items.map((s, i) => (
+          <Reveal key={s.src} delay={i * 0.07} y={18} scale={0.96} className="flex flex-col gap-2">
             <div className="rounded-2xl overflow-hidden border border-[var(--border)] bg-black">
               <Zoomable src={s.src} alt={s.label ?? ""}>
                 <Image
@@ -39,13 +40,15 @@ export function Screens({
             {s.label && (
               <span className="text-xs text-[var(--muted)] text-center">{s.label}</span>
             )}
-          </div>
+          </Reveal>
         ))}
       </div>
       {caption && (
-        <figcaption className="mt-3 text-sm text-[var(--muted)] text-center leading-relaxed">
-          {caption}
-        </figcaption>
+        <Reveal delay={items.length * 0.07}>
+          <figcaption className="mt-3 text-sm text-[var(--muted)] text-center leading-relaxed">
+            {caption}
+          </figcaption>
+        </Reveal>
       )}
     </figure>
   );

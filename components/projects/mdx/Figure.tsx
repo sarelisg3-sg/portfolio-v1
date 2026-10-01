@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Zoomable } from "./Zoomable";
 import { ScrollBox } from "./ScrollBox";
+import { Reveal } from "@/components/motion/Reveal";
+
 
 /** Image with caption. `width`/`height` are the intrinsic pixel size (keeps layout stable). */
 export function Figure({
@@ -34,6 +36,7 @@ export function Figure({
   zoomSrc?: string;
 }) {
   return (
+    <Reveal duration={0.6} y={16} scale={0.98}>
     <figure className={`my-10 ${max === "sm" ? "max-w-sm mx-auto" : ""}`}>
       <div className="rounded-xl overflow-hidden border border-[var(--border)] bg-gray-50 dark:bg-white/5">
         {scroll ? (
@@ -85,5 +88,6 @@ export function Figure({
         </figcaption>
       )}
     </figure>
+    </Reveal>
   );
 }

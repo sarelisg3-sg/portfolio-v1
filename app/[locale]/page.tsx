@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getFeaturedProjects, getAllCertifications } from "@/lib/mdx";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CertificationCard } from "@/components/certifications/CertificationCard";
+import { Reveal } from "@/components/motion/Reveal";
 import type { Locale } from "@/lib/i18n/routing";
 
 export async function generateMetadata({
@@ -34,7 +35,7 @@ export default async function HomePage({
     <>
       {/* Hero */}
       <section className="max-w-5xl mx-auto px-6 pt-24 pb-20">
-        <div className="flex flex-col-reverse sm:flex-row items-center gap-12">
+        <Reveal duration={0.9} y={20} className="flex flex-col-reverse sm:flex-row items-center gap-12">
           <div className="flex-1">
             <p className="text-sm font-medium text-[var(--accent)] mb-4">
               {t("hero.greeting")}
@@ -48,13 +49,13 @@ export default async function HomePage({
             <div className="flex flex-wrap gap-4">
               <a
                 href={`#projects`}
-                className="px-5 py-2.5 bg-[var(--accent)] text-white text-sm font-medium rounded-lg hover:bg-[var(--accent-hover)] transition-colors"
+                className="px-5 py-2.5 bg-[var(--accent)] text-white text-sm font-medium rounded-lg hover:bg-[var(--accent-hover)] active:scale-[0.97] transition-[background-color,transform]"
               >
                 {t("hero.cta_projects")}
               </a>
               <Link
                 href={`/${locale}/contact`}
-                className="px-5 py-2.5 border border-[var(--border)] text-sm font-medium rounded-lg text-[var(--foreground)] hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
+                className="px-5 py-2.5 border border-[var(--border)] text-sm font-medium rounded-lg text-[var(--foreground)] hover:bg-gray-50 dark:hover:bg-white/5 active:scale-[0.97] transition-[background-color,transform]"
               >
                 {t("hero.cta_contact")}
               </Link>
@@ -82,10 +83,8 @@ export default async function HomePage({
                   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.084-.729.084-.729 1.205.084 1.84 1.238 1.84 1.238 1.07 1.834 2.809 1.304 3.495.997.107-.775.418-1.305.762-1.605-2.665-.303-5.466-1.334-5.466-5.93 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                 </svg>
               </a>
-              <a
-                href={`/cv/CV_Sareli_Santiago_${locale.toUpperCase()}.pdf`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={`/${locale}/cv`}
                 aria-label={t("social.cv")}
                 className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
               >
@@ -95,7 +94,7 @@ export default async function HomePage({
                   <path d="M8.2 14l3.6-3.6" strokeLinecap="round" />
                   <path d="M9.4 10.2h2.4v2.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="shrink-0">
@@ -108,24 +107,24 @@ export default async function HomePage({
               priority
             />
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Projects */}
       <section id="projects" className="max-w-5xl mx-auto px-6 pb-24">
-        <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
-          {t("projects.section_title")}
-        </h2>
-        <p className="text-[var(--muted)] mb-10">
-          {t("projects.section_subtitle")}
-        </p>
+        <Reveal>
+          <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
+            {t("projects.section_title")}
+          </h2>
+          <p className="text-[var(--muted)] mb-10">
+            {t("projects.section_subtitle")}
+          </p>
+        </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              locale={locale}
-            />
+          {projects.map((project, i) => (
+            <Reveal key={project.slug} delay={(i % 2) * 0.08} className="h-full">
+              <ProjectCard project={project} locale={locale} />
+            </Reveal>
           ))}
         </div>
       </section>
@@ -135,7 +134,7 @@ export default async function HomePage({
         id="about"
         className="border-t border-[var(--border)] bg-gray-50 dark:bg-white/[0.03]"
       >
-        <div className="max-w-5xl mx-auto px-6 py-20">
+        <Reveal className="max-w-5xl mx-auto px-6 py-20">
           <h2 className="text-2xl font-bold text-[var(--foreground)] mb-6">
             {t("about.title")}
           </h2>
@@ -171,25 +170,25 @@ export default async function HomePage({
             </svg>
             {t("about.cv_link")}
           </a>
-        </div>
+        </Reveal>
       </section>
 
       {/* Certifications */}
       {certifications.length > 0 && (
         <section id="certifications" className="max-w-5xl mx-auto px-6 py-24">
-          <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
-            {t("certifications.section_title")}
-          </h2>
-          <p className="text-[var(--muted)] mb-10">
-            {t("certifications.section_subtitle")}
-          </p>
+          <Reveal>
+            <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">
+              {t("certifications.section_title")}
+            </h2>
+            <p className="text-[var(--muted)] mb-10">
+              {t("certifications.section_subtitle")}
+            </p>
+          </Reveal>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {certifications.map((certification) => (
-              <CertificationCard
-                key={certification.slug}
-                certification={certification}
-                locale={locale}
-              />
+            {certifications.map((certification, i) => (
+              <Reveal key={certification.slug} delay={(i % 2) * 0.08} className="h-full">
+                <CertificationCard certification={certification} locale={locale} />
+              </Reveal>
             ))}
           </div>
         </section>

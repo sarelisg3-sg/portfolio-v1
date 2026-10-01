@@ -12,7 +12,7 @@ export function CertificationCard({
   const { frontmatter } = certification;
 
   return (
-    <article className="flex flex-col rounded-2xl border border-[var(--border)] overflow-hidden bg-white dark:bg-white/[0.02]">
+    <article className="flex flex-col h-full rounded-2xl border border-[var(--border)] overflow-hidden bg-white dark:bg-white/[0.02]">
       <div className="relative aspect-[16/9] bg-gray-100 dark:bg-white/5 overflow-hidden">
         {frontmatter.image ? (
           <Image

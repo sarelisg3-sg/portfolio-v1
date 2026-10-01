@@ -3,7 +3,8 @@
     "projects": "Projets",
     "about": "À propos",
     "contact": "Contact",
-    "certifications": "Certifications"
+    "certifications": "Certifications",
+    "cv": "CV"
   },
   "hero": {
     "greeting": "Bonjour, je suis Sareli",
@@ -86,12 +87,23 @@
     "home_title": "Sareli Santiago García — UI/UX Designer & Design Engineer",
     "home_description": "Portfolio de Sareli Santiago García, UI/UX Designer et Design Engineer spécialisée en branding, expérience utilisateur et projets liés à l'éducation, aux langues et à la culture.",
     "projects_title": "Projets",
-    "contact_title": "Contact"
+    "contact_title": "Contact",
+    "cv_title": "CV"
   },
   "certifications": {
     "section_title": "Certifications",
     "section_subtitle": "Certifications en UX, UI et IA.",
     "view_credential": "Voir le certificat",
     "credential_id": "ID de la certification"
+  },
+  "cv": {
+    "title": "CV",
+    "subtitle": "Voici la version française. Changez de langue en haut à droite, lisez-le ici ou téléchargez le PDF.",
+    "download": "Télécharger le PDF",
+    "open": "Ouvrir dans un nouvel onglet",
+    "other_languages": "Aussi disponible en :",
+    "fallback": "Votre navigateur ne peut pas afficher le PDF ici. Utilisez le bouton pour le télécharger ou l’ouvrir dans un nouvel onglet.",
+    "updated": "Dernière mise à jour : septembre 2026",
+    "frame_title": "CV de Sareli Santiago García (PDF)"
   }
 }

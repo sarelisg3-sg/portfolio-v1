@@ -6,7 +6,7 @@ const BASE_URL = "https://sarelisantiago.dev";
 
 /** One entry per locale for the home, contact and every project page, with hreflang alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/contact", ...getProjectSlugs().map((slug) => `/projects/${slug}`)];
+  const paths = ["", "/cv", "/contact", ...getProjectSlugs().map((slug) => `/projects/${slug}`)];
 
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({

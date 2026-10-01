@@ -11,6 +11,9 @@ import { routing } from "@/lib/i18n/routing";
 import type { Locale } from "@/lib/i18n/routing";
 import { mdxComponents } from "@/components/projects/mdx";
 import { ProjectToc } from "@/components/projects/ProjectToc";
+import { Reveal } from "@/components/motion/Reveal";
+import { CountUp } from "@/components/motion/CountUp";
+import { ReadingProgress } from "@/components/motion/ReadingProgress";
 
 export async function generateStaticParams() {
   const slugs = getProjectSlugs();
@@ -41,12 +44,10 @@ export async function generateMetadata({
   };
 }
 
-const BTN_PRIMARY =
-  "px-4 py-2 bg-[var(--accent)] text-white text-sm font-medium rounded-lg hover:bg-[var(--accent-hover)] transition-colors";
-const BTN_SECONDARY =
-  "px-4 py-2 border border-[var(--border)] text-sm font-medium rounded-lg text-[var(--foreground)] hover:bg-gray-50 dark:hover:bg-white/5 transition-colors";
-const BTN_TERTIARY =
-  "px-4 py-2 border border-[var(--border)] text-sm text-[var(--muted)] rounded-lg hover:bg-gray-50 dark:hover:bg-white/5 transition-colors";
+const BTN_BASE = "px-4 py-2 text-sm rounded-lg active:scale-[0.97] transition-[background-color,transform]";
+const BTN_PRIMARY = `${BTN_BASE} bg-[var(--accent)] text-white font-medium hover:bg-[var(--accent-hover)]`;
+const BTN_SECONDARY = `${BTN_BASE} border border-[var(--border)] font-medium text-[var(--foreground)] hover:bg-gray-50 dark:hover:bg-white/5`;
+const BTN_TERTIARY = `${BTN_BASE} border border-[var(--border)] text-[var(--muted)] hover:bg-gray-50 dark:hover:bg-white/5`;
 
 export default async function ProjectPage({
   params,
@@ -75,6 +76,7 @@ export default async function ProjectPage({
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-16">
+      <ReadingProgress />
       <article className="max-w-3xl">
         {/* Back */}
         <Link
@@ -85,6 +87,7 @@ export default async function ProjectPage({
         </Link>
 
         {/* Header */}
+        <Reveal>
         <header className="mb-10">
           <div className="flex flex-wrap gap-2 mb-4 text-sm">
             <span className="font-medium text-[var(--accent)]">
@@ -120,7 +123,7 @@ export default async function ProjectPage({
               {frontmatter.highlights.map((h) => (
                 <div key={h.label} className="flex flex-col">
                   <dd className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-                    {h.value}
+                    <CountUp value={h.value} />
                   </dd>
                   <dt className="mt-1 text-xs text-[var(--muted)] leading-snug">
                     {h.label}
@@ -164,10 +167,11 @@ export default async function ProjectPage({
             )}
           </div>
         </header>
+        </Reveal>
 
         {/* Cover */}
         {frontmatter.coverImage && (
-          <div className="relative aspect-[16/9] rounded-xl overflow-hidden mb-12 bg-gray-100 dark:bg-white/5">
+          <Reveal delay={0.1} duration={0.7} y={16} scale={0.98} className="relative aspect-[16/9] rounded-xl overflow-hidden mb-12 bg-gray-100 dark:bg-white/5">
             <Image
               src={frontmatter.coverImage}
               alt={frontmatter.coverAlt ?? frontmatter.title}
@@ -176,7 +180,7 @@ export default async function ProjectPage({
               className="object-cover"
               priority
             />
-          </div>
+          </Reveal>
         )}
 
         {/* On-this-page index for phones/tablets (the sticky sidebar only exists on desktop) */}

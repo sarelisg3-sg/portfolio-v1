@@ -3,7 +3,10 @@
 function toggle() {
   const root = document.documentElement;
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  // Cross-fade colors for the switch only (see globals.css), not on every hover.
+  root.setAttribute("data-theme-transition", "");
   root.setAttribute("data-theme", next);
+  window.setTimeout(() => root.removeAttribute("data-theme-transition"), 300);
   try {
     localStorage.setItem("theme", next);
   } catch {}
