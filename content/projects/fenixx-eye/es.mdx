@@ -1,0 +1,154 @@
+---
+slug: fenixx-eye
+locale: es
+title: "Fénixx Eye Productions"
+tagline: "Sitio web para una casa productora audiovisual: de una marca recargada a una vitrina sobria en negro y dorado"
+date: "2026-11"
+order: 5
+status: done
+type: external
+tags: ["Diseño web", "UX/UI", "Dirección visual", "Sistema tipográfico", "React", "Accesibilidad"]
+featured: true
+externalUrl: "https://fenixxeyeproductions.com"
+highlights:
+  - value: "4"
+    label: "páginas diseñadas y programadas"
+  - value: "5"
+    label: "anchos de pantalla verificados (320 a 1440 px)"
+  - value: "44 px"
+    label: "área mínima de toque en móvil"
+coverImage: "/projects/fenixx-eye/cover.jpg"
+coverAlt: "Página de inicio de Fénixx Eye Productions: fotografía de una cantante en una live session y el titular Encendemos tus ideas"
+description: "Diseño y desarrollo del sitio de Fénixx Eye Productions, casa productora audiovisual de la Ciudad de México: dirección visual, sistema tipográfico, páginas de sus tres escenarios y una versión móvil verificada, publicado en su dominio propio."
+---
+
+<Callout title="Alcance y créditos">
+Proyecto real para un cliente, publicado con su autorización. Me encargué de todo el sitio: dirección visual, UX/UI, recorte del texto, desarrollo y publicación. Las fotografías y el video los proporcionó el cliente.
+</Callout>
+
+## El proyecto
+
+**Fénixx Eye Productions** es una casa productora audiovisual boutique en Polanco, Ciudad de México. Bajo su nombre operan tres escenarios para grabar y crear: **TFK House**, **Foro 11:11** y **Casa Negra**. Necesitaba un sitio que los presentara como una sola marca y que hiciera que alguien con un proyecto en mente quisiera cruzar la puerta.
+
+No es una tienda. Es una **vitrina**: el objetivo es provocar curiosidad, no vender en la primera visita. Por eso las llamadas a la acción son suaves ("Cuéntanos tu proyecto", "Llámanos") y nunca "Comprar" o "Contratar".
+
+## El reto
+
+Una versión anterior del sitio no representaba a la marca: efectos de fuego en bucle, un logotipo con brillo dorado, textos largos de misión y visión y un menú con demasiadas opciones. La persona que decide sobre el diseño la rechazó por completo.
+
+Además, había dos condiciones de trabajo que pesaron en cada decisión:
+
+- **Un solo punto de contacto.** Las decisiones llegaban a través de una intermediaria, sin acceso directo a quien aprobaba. Cada propuesta tenía que explicarse sola.
+- **Material en llegada.** El texto y las fotos reales se recopilaron mientras se diseñaba, así que la composición tenía que aguantar copy corto o largo sin romperse.
+
+## Dirección visual
+
+El cliente tenía un manual de dirección creativa con reglas claras. Mi trabajo fue traducirlas a un sitio que funcionara en pantalla:
+
+- **Negro puro** como fondo, blanco para el texto y **un único acento dorado** (`#C9A25A`) usado con mucha moderación. Nunca degradados ni brillos.
+- **Red Hat Display** como única tipografía. La personalidad la ponen las fotografías, no las letras.
+- **Menos, pero mejor.** Un solo mensaje por pantalla y mucho espacio vacío.
+- **Fotografía de personas y gestos**, nunca de equipo como protagonista.
+- **Movimiento que acompaña**: todo aparece con suavidad, nada rebota ni gira. El ritmo de scroll es contemplativo.
+
+<Figure
+  src="/projects/fenixx-eye/cover.jpg"
+  alt="Inicio del sitio: fotografía de una cantante con micrófono, titular grande en una sola tipografía y un enlace subrayado en dorado"
+  caption="La portada resume las reglas: una fotografía de persona, un titular, una línea de apoyo y un enlace discreto en dorado."
+  width={1440}
+  height={900}
+/>
+
+## Del primer boceto al sistema
+
+Generé las primeras propuestas con una herramienta de diseño con IA. El resultado rompía las reglas del manual: otra tipografía, datos técnicos inventados (marcas de tiempo, coordenadas, fichas de metros cuadrados) y micrófonos y consolas como protagonistas.
+
+Escribí un prompt de corrección con siete ajustes concretos: volver a la tipografía de marca, quitar toda la "telemetría" falsa, no fotografiar equipo como sujeto, reducir la densidad a la mitad, dar a la página de TFK una identidad clara, eliminar interacciones inventadas y fijar los colores exactos. De ahí salieron tres variantes y el cliente eligió la dirección **Cinemática**.
+
+A partir de ese punto **afiné directo en código**, un cambio a la vez, mostrando el resultado antes de seguir. Regenerar una pantalla completa para ajustar un detalle cambiaba todo lo demás; editar el código me dejó conservar lo que ya estaba aprobado.
+
+## Decisiones de diseño
+
+| Decisión | Por qué |
+|---|---|
+| **Tres escenarios con la misma plantilla** | Son parte de una sola marca. Un tratamiento idéntico evita que cada uno compita con una identidad propia. |
+| **Navegación de cuatro destinos** | El sitio anterior tenía un menú saturado. Con cuatro opciones se entiende de un vistazo. |
+| **Contacto por teléfono, no por WhatsApp** | Las líneas oficiales resultaron ser fijas. Prometer WhatsApp habría llevado a un mensaje sin respuesta, así que los enlaces pasaron a llamada directa y el botón a "Llámanos". |
+| **Galería en tira horizontal** | Muestra siete fotografías sin alargar la página. Lleva flechas de 48 px que se apagan en cada extremo. |
+| **Nada de datos técnicos decorativos** | Lo que no es información real se elimina. El texto describe espacios y personas, no especificaciones inventadas. |
+| **Artium dentro de TFK House** | La escuela de música todavía no tenía página propia, así que se menciona dentro del escenario donde ocurre. |
+
+## La tipografía, ronda por ronda
+
+Tras varias revisiones, el problema de fondo era que el sitio se leía pequeño y fino. En lugar de subir tamaños al azar, definí una **escala de cuatro categorías** que se distinguen por combinación de rasgos y no solo por tamaño:
+
+| Categoría | Rasgos |
+|---|---|
+| **Titular** | Minúsculas, peso 400, tamaño grande |
+| **Etiqueta** | Mayúsculas, peso 700, dorado |
+| **Párrafo** | Minúsculas, peso 400, gris claro |
+| **Interfaz** | Mayúsculas, peso 500, blanco |
+
+<div className="grid md:grid-cols-2 gap-6">
+  <Figure src="/projects/fenixx-eye/escala-antes.jpg" alt="Portada antes de la escala tipográfica: navegación, etiqueta y descripción pequeñas y delgadas" caption="Antes: navegación, etiqueta y descripción de peso fino y tamaño pequeño." width={1600} height={1000} />
+  <Figure src="/projects/fenixx-eye/escala-despues.jpg" alt="Portada después de la escala tipográfica: navegación en blanco, etiqueta dorada en negritas y descripción más grande" caption="Después: cada categoría se reconoce por sí sola y el texto se lee a distancia." width={1600} height={1000} />
+</div>
+
+Un hallazgo útil: antes de culpar al color, medí el contraste del texto sobre la portada. Ya era de **13:1**. El problema de legibilidad era el tamaño y la textura de la fotografía, no el color, y se resolvió con tamaño y con velos más fuertes sobre la imagen.
+
+## Las páginas de los escenarios
+
+Cada escenario tiene su propia página, construida con una sola plantilla que solo muestra las secciones para las que hay datos: sets, espacio adicional, redes y horario.
+
+<Figure
+  src="/projects/fenixx-eye/tfk-hero.jpg"
+  alt="Página de TFK House: marca del espacio, titular Donde las ideas se encuentran y fotografía de una banda grabando"
+  caption="TFK House: la marca del espacio arriba, el titular en grande y una fotografía de una sesión real."
+  width={1440}
+  height={900}
+/>
+
+La sección de trabajo reúne live sessions, sets de grabación y la sala de fotografía y casting en una tira que se recorre con las flechas o con el dedo.
+
+<Figure
+  src="/projects/fenixx-eye/trabajo.jpg"
+  alt="Sección Nuestro trabajo: fotografía principal, lista de servicios y tira horizontal de sesiones"
+  caption="Nuestro trabajo: una imagen principal, tres líneas que nombran lo que se hace y una tira horizontal con las sesiones."
+  width={1600}
+  height={867}
+/>
+
+## Versión móvil
+
+Verifiqué el sitio en cinco anchos (320, 390, 768, 1024 y 1440 px) y en las cuatro páginas. En pantallas táctiles ningún área de toque baja de 44 px y ningún texto baja de 15 px.
+
+<Screens
+  items={[
+    { src: "/projects/fenixx-eye/movil-home.jpg", label: "Inicio" },
+    { src: "/projects/fenixx-eye/movil-tfk.jpg", label: "TFK House" },
+    { src: "/projects/fenixx-eye/movil-foro.jpg", label: "Foro 11:11" },
+    { src: "/projects/fenixx-eye/movil-casa-negra.jpg", label: "Casa Negra" },
+  ]}
+  width={390}
+  height={900}
+  caption="Las cuatro páginas a 390 px de ancho."
+/>
+
+## Construcción
+
+- **React 19 y Vite**, con React Router.
+- **SEO por página**: un script genera para cada ruta su propio HTML con título, descripción, dirección canónica y datos de vista previa (Open Graph), de modo que buscadores y WhatsApp leen la etiqueta correcta sin ejecutar scripts. Incluye sitemap y robots.
+- **Fotografías en tres tamaños** (640, 1024 y 1440 px) generadas con un script, y fuente servida desde el propio sitio.
+- **Accesibilidad**: salto al contenido, foco visible, menú móvil con teclado y Escape, y respeto a "reducir movimiento".
+- **Verificación automática** con Playwright: recorre las páginas en los cinco anchos y comprueba imágenes, desbordes, enlaces, foco y contactos. Antes de cada commit corren el linter, la compilación y esa verificación.
+- **Publicado en Vercel** con dominio propio.
+
+## Aprendizajes
+
+- **Medir antes de decidir.** El contraste que parecía el problema no lo era. Medirlo ahorró una ronda de ajustes en la dirección equivocada.
+- **Las reglas de móvil pisan la escala base.** Un tamaño de una revisión anterior anulaba la tipografía nueva en el teléfono. Ahora reviso siempre el bloque de pantallas pequeñas al cambiar tamaños.
+- **El ajuste por imán de una tira horizontal cancela las animaciones programadas.** Hay que suspenderlo durante el gesto y restaurarlo después.
+
+## Resultados y siguientes pasos
+
+El sitio está en línea desde noviembre de 2026 en [fenixxeyeproductions.com](https://fenixxeyeproductions.com) y ya está dado de alta en Google Search Console. La medición de visitas, velocidad y contactos se está configurando, y actualizaré esta sección con datos reales en cuanto haya un periodo significativo.

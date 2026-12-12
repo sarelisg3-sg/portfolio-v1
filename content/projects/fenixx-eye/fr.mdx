@@ -1,0 +1,154 @@
+---
+slug: fenixx-eye
+locale: fr
+title: "Fénixx Eye Productions"
+tagline: "Site web d'une maison de production audiovisuelle : d'une marque surchargée à une vitrine sobre en noir et or"
+date: "2026-11"
+order: 5
+status: done
+type: external
+tags: ["Design web", "UX/UI", "Direction artistique", "Système typographique", "React", "Accessibilité"]
+featured: true
+externalUrl: "https://fenixxeyeproductions.com"
+highlights:
+  - value: "4"
+    label: "pages conçues et développées"
+  - value: "5"
+    label: "largeurs d'écran vérifiées (320 à 1440 px)"
+  - value: "44 px"
+    label: "zone tactile minimale sur mobile"
+coverImage: "/projects/fenixx-eye/cover.jpg"
+coverAlt: "Page d'accueil de Fénixx Eye Productions : photographie d'une chanteuse lors d'une live session et le titre Encendemos tus ideas"
+description: "Conception et développement du site de Fénixx Eye Productions, maison de production audiovisuelle de Mexico : direction artistique, système typographique, pages de ses trois espaces et version mobile vérifiée, publié sur son propre domaine."
+---
+
+<Callout title="Périmètre et crédits">
+Projet réel pour un client, publié avec son autorisation. Je me suis occupée de tout le site : direction artistique, UX/UI, réduction des textes, développement et mise en ligne. Les photographies et la vidéo ont été fournies par le client.
+</Callout>
+
+## Le projet
+
+**Fénixx Eye Productions** est une maison de production audiovisuelle boutique située à Polanco, à Mexico. Trois espaces pour enregistrer et créer fonctionnent sous son nom : **TFK House**, **Foro 11:11** et **Casa Negra**. Il lui fallait un site qui les présente comme une seule marque et qui donne envie à quiconque a un projet en tête de pousser la porte.
+
+Ce n'est pas une boutique. C'est une **vitrine** : l'objectif est de susciter la curiosité, pas de vendre dès la première visite. C'est pourquoi les appels à l'action sont doux (« Parlez-nous de votre projet », « Appelez-nous ») et jamais « Acheter » ou « Engager ».
+
+## Le défi
+
+Une version précédente du site ne représentait pas la marque : effets de feu en boucle, logo avec halo doré, longs textes de mission et de vision et un menu aux options trop nombreuses. La personne qui décide du design l'a rejetée entièrement.
+
+Deux conditions de travail ont aussi pesé sur chaque décision :
+
+- **Un seul point de contact.** Les décisions me parvenaient par une intermédiaire, sans accès direct à la personne qui validait. Chaque proposition devait se suffire à elle-même.
+- **Contenu en cours d'arrivée.** Les vrais textes et photos ont été rassemblés pendant la conception, la composition devait donc tenir avec un texte court comme avec un texte long.
+
+## Direction artistique
+
+Le client disposait d'un manuel de direction créative aux règles claires. Mon travail a consisté à les traduire en un site qui fonctionne à l'écran :
+
+- **Noir pur** en fond, blanc pour le texte et **un seul accent doré** (`#C9A25A`) utilisé avec parcimonie. Jamais de dégradés ni de halos.
+- **Red Hat Display** comme unique typographie. La personnalité vient des photographies, pas des lettres.
+- **Moins, mais mieux.** Un seul message par écran et beaucoup d'espace vide.
+- **Photographie de personnes et de gestes**, jamais de matériel comme sujet principal.
+- **Un mouvement qui accompagne** : tout apparaît en douceur, rien ne rebondit ni ne tourne. Le rythme de défilement est contemplatif.
+
+<Figure
+  src="/projects/fenixx-eye/cover.jpg"
+  alt="Page d'accueil du site : photographie d'une chanteuse avec un micro, grand titre dans une seule typographie et lien souligné en or"
+  caption="La page d'accueil résume les règles : une photographie de personne, un titre, une ligne d'appui et un lien discret en or."
+  width={1440}
+  height={900}
+/>
+
+## Du premier croquis au système
+
+J'ai généré les premières propositions avec un outil de design par IA. Le résultat enfreignait les règles du manuel : une autre typographie, des données techniques inventées (timecodes, coordonnées, fiches de mètres carrés) et des micros et des consoles comme sujets principaux.
+
+J'ai rédigé un prompt de correction en sept points précis : revenir à la typographie de la marque, supprimer toute la fausse « télémétrie », ne jamais photographier le matériel comme sujet, réduire la densité de moitié, donner à la page TFK une identité claire, retirer les interactions inventées et fixer les couleurs exactes. Il en est sorti trois variantes, et le client a choisi la direction **Cinématique**.
+
+À partir de là, j'ai **affiné directement dans le code**, un changement à la fois, en montrant le résultat avant de continuer. Régénérer un écran entier pour ajuster un détail changeait tout le reste ; modifier le code m'a permis de conserver ce qui était déjà validé.
+
+## Décisions de design
+
+| Décision | Pourquoi |
+|---|---|
+| **Trois espaces, un seul modèle** | Ils font partie d'une même marque. Un traitement identique évite que chacun entre en concurrence avec une identité propre. |
+| **Navigation à quatre destinations** | L'ancien site avait un menu saturé. Quatre options se comprennent d'un coup d'œil. |
+| **Contact par téléphone, pas par WhatsApp** | Les lignes officielles se sont révélées être des lignes fixes. Promettre WhatsApp aurait mené à des messages sans réponse : les liens sont donc devenus des appels directs et le bouton « Appelez-nous ». |
+| **Galerie en bande horizontale** | Elle montre sept photographies sans allonger la page. Elle comporte des flèches de 48 px qui s'éteignent à chaque extrémité. |
+| **Aucune donnée technique décorative** | Ce qui n'est pas une information réelle est supprimé. Le texte décrit des lieux et des personnes, pas des spécifications inventées. |
+| **Artium dans TFK House** | L'école de musique n'avait pas encore sa propre page : elle est donc mentionnée dans l'espace où elle a lieu. |
+
+## La typographie, étape par étape
+
+Après plusieurs révisions, le problème de fond était que le site se lisait petit et fin. Au lieu d'augmenter les tailles au hasard, j'ai défini une **échelle de quatre catégories** qui se distinguent par une combinaison de traits, et pas seulement par la taille :
+
+| Catégorie | Traits |
+|---|---|
+| **Titre** | Minuscules, graisse 400, grande taille |
+| **Étiquette** | Majuscules, graisse 700, or |
+| **Paragraphe** | Minuscules, graisse 400, gris clair |
+| **Interface** | Majuscules, graisse 500, blanc |
+
+<div className="grid md:grid-cols-2 gap-6">
+  <Figure src="/projects/fenixx-eye/escala-antes.jpg" alt="Page d'accueil avant l'échelle typographique : navigation, étiquette et description petites et fines" caption="Avant : navigation, étiquette et description en graisse fine et petite taille." width={1600} height={1000} />
+  <Figure src="/projects/fenixx-eye/escala-despues.jpg" alt="Page d'accueil après l'échelle typographique : navigation en blanc, étiquette dorée en gras et description plus grande" caption="Après : chaque catégorie se reconnaît d'elle-même et le texte se lit à distance." width={1600} height={1000} />
+</div>
+
+Une découverte utile : avant d'accuser la couleur, j'ai mesuré le contraste du texte sur l'image d'accueil. Il était déjà de **13:1**. Le problème de lisibilité venait de la taille et de la texture de la photographie, pas de la couleur, et il a été résolu par la taille et par des voiles plus forts sur l'image.
+
+## Les pages des espaces
+
+Chaque espace a sa propre page, construite à partir d'un seul modèle qui n'affiche que les sections pour lesquelles il y a des données : plateaux, espace supplémentaire, réseaux et horaires.
+
+<Figure
+  src="/projects/fenixx-eye/tfk-hero.jpg"
+  alt="Page TFK House : marque de l'espace, titre Donde las ideas se encuentran et photographie d'un groupe en enregistrement"
+  caption="TFK House : la marque de l'espace en haut, un grand titre et la photographie d'une vraie session."
+  width={1440}
+  height={900}
+/>
+
+La section de travail réunit les live sessions, les plateaux d'enregistrement et la salle de photo et de casting dans une bande que l'on parcourt avec les flèches ou du doigt.
+
+<Figure
+  src="/projects/fenixx-eye/trabajo.jpg"
+  alt="Section Notre travail : photographie principale, liste de services et bande horizontale de sessions"
+  caption="Notre travail : une image principale, trois lignes qui nomment ce qui est fait et une bande horizontale de sessions."
+  width={1600}
+  height={867}
+/>
+
+## Version mobile
+
+J'ai vérifié le site à cinq largeurs (320, 390, 768, 1024 et 1440 px) sur les quatre pages. Sur les écrans tactiles, aucune zone tactile ne descend sous 44 px et aucun texte ne descend sous 15 px.
+
+<Screens
+  items={[
+    { src: "/projects/fenixx-eye/movil-home.jpg", label: "Accueil" },
+    { src: "/projects/fenixx-eye/movil-tfk.jpg", label: "TFK House" },
+    { src: "/projects/fenixx-eye/movil-foro.jpg", label: "Foro 11:11" },
+    { src: "/projects/fenixx-eye/movil-casa-negra.jpg", label: "Casa Negra" },
+  ]}
+  width={390}
+  height={900}
+  caption="Les quatre pages en 390 px de large."
+/>
+
+## Réalisation
+
+- **React 19 et Vite**, avec React Router.
+- **SEO par page** : un script génère pour chaque route son propre HTML avec titre, description, adresse canonique et données d'aperçu (Open Graph), de sorte que les moteurs de recherche et WhatsApp lisent la bonne balise sans exécuter de scripts. Sitemap et robots inclus.
+- **Photographies en trois tailles** (640, 1024 et 1440 px) générées par script, et police servie depuis le site lui-même.
+- **Accessibilité** : lien d'évitement, focus visible, menu mobile utilisable au clavier et avec Échap, et respect de « réduire les animations ».
+- **Vérification automatique** avec Playwright : elle parcourt les pages aux cinq largeurs et contrôle images, débordements, liens, focus et coordonnées. Avant chaque commit, le linter, la compilation et cette vérification sont exécutés.
+- **Publié sur Vercel** avec son propre domaine.
+
+## Ce que j'ai appris
+
+- **Mesurer avant de décider.** Le contraste qui semblait être le problème ne l'était pas. Le mesurer m'a évité un cycle d'ajustements dans la mauvaise direction.
+- **Les règles mobiles écrasent l'échelle de base.** Une taille d'une révision précédente annulait la nouvelle typographie sur téléphone. Je vérifie désormais toujours le bloc des petits écrans quand je change les tailles.
+- **L'accroche par défilement d'une bande horizontale annule les animations programmées.** Il faut la suspendre pendant le geste puis la rétablir.
+
+## Résultats et prochaines étapes
+
+Le site est en ligne depuis novembre 2026 sur [fenixxeyeproductions.com](https://fenixxeyeproductions.com) et est enregistré dans Google Search Console. La mesure des visites, de la vitesse et des contacts est en cours de mise en place, et je mettrai cette section à jour avec des données réelles dès qu'il y aura une période significative.

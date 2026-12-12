@@ -1,0 +1,154 @@
+---
+slug: fenixx-eye
+locale: en
+title: "Fénixx Eye Productions"
+tagline: "Website for an audiovisual production house: from a cluttered brand to a restrained black and gold showcase"
+date: "2026-11"
+order: 5
+status: done
+type: external
+tags: ["Web design", "UX/UI", "Art direction", "Type system", "React", "Accessibility"]
+featured: true
+externalUrl: "https://fenixxeyeproductions.com"
+highlights:
+  - value: "4"
+    label: "pages designed and built"
+  - value: "5"
+    label: "screen widths verified (320 to 1440 px)"
+  - value: "44 px"
+    label: "minimum touch target on mobile"
+coverImage: "/projects/fenixx-eye/cover.jpg"
+coverAlt: "Fénixx Eye Productions home page: photograph of a singer at a live session with the headline Encendemos tus ideas"
+description: "Design and development of the Fénixx Eye Productions website, an audiovisual production house in Mexico City: art direction, type system, pages for its three venues and a verified mobile version, published on its own domain."
+---
+
+<Callout title="Scope and credits">
+A real client project, published with their authorization. I handled the whole site: art direction, UX/UI, copy trimming, development and launch. The photographs and video were provided by the client.
+</Callout>
+
+## The project
+
+**Fénixx Eye Productions** is a boutique audiovisual production house in Polanco, Mexico City. Three venues for recording and creating operate under its name: **TFK House**, **Foro 11:11** and **Casa Negra**. It needed a site that presented them as one brand and made anyone with a project in mind want to walk through the door.
+
+It is not a store. It is a **showcase**: the goal is to spark curiosity, not to sell on the first visit. That is why the calls to action are soft ("Tell us your project", "Call us") and never "Buy" or "Hire".
+
+## The challenge
+
+A previous version of the site did not represent the brand: looping fire effects, a logo with a golden glow, long mission and vision texts and a menu with too many options. The person who decides on design rejected it entirely.
+
+Two working conditions also weighed on every decision:
+
+- **A single point of contact.** Decisions reached me through an intermediary, with no direct access to the person who approved them. Every proposal had to explain itself.
+- **Content arriving late.** Real text and photos were collected while I was designing, so the layout had to hold up with short or long copy.
+
+## Art direction
+
+The client had a creative direction manual with clear rules. My job was to translate them into a site that works on screen:
+
+- **Pure black** as the background, white for text and **a single gold accent** (`#C9A25A`) used sparingly. Never gradients or glows.
+- **Red Hat Display** as the only typeface. The personality comes from the photographs, not the letters.
+- **Less, but better.** One message per screen and plenty of empty space.
+- **Photography of people and gestures**, never equipment as the subject.
+- **Motion that accompanies**: everything appears gently, nothing bounces or spins. Scroll rhythm is contemplative.
+
+<Figure
+  src="/projects/fenixx-eye/cover.jpg"
+  alt="Site home page: photograph of a singer with a microphone, large headline in a single typeface and a gold underlined link"
+  caption="The home page sums up the rules: a photograph of a person, one headline, one supporting line and a quiet gold link."
+  width={1440}
+  height={900}
+/>
+
+## From first sketch to system
+
+I generated the first proposals with an AI design tool. The result broke the manual's rules: a different typeface, invented technical data (timecodes, coordinates, square-meter spec sheets) and microphones and mixing consoles as the main subjects.
+
+I wrote a correction prompt with seven specific changes: return to the brand typeface, remove all fake "telemetry", never photograph equipment as the subject, cut density in half, give the TFK page a clear identity, remove invented interactions and lock the exact colors. That produced three variants, and the client chose the **Cinematic** direction.
+
+From that point I **refined directly in code**, one change at a time, showing the result before moving on. Regenerating a whole screen to adjust one detail changed everything else; editing code let me keep what was already approved.
+
+## Design decisions
+
+| Decision | Why |
+|---|---|
+| **Three venues, one template** | They are part of a single brand. An identical treatment stops each one from competing with its own identity. |
+| **Four navigation destinations** | The previous site had a crowded menu. Four options can be understood at a glance. |
+| **Phone contact, not WhatsApp** | The official lines turned out to be landlines. Promising WhatsApp would have led to unanswered messages, so links became direct calls and the button became "Call us". |
+| **Horizontal gallery strip** | Shows seven photographs without lengthening the page. It has 48 px arrows that fade out at each end. |
+| **No decorative technical data** | What is not real information is removed. The copy describes spaces and people, not invented specifications. |
+| **Artium inside TFK House** | The music school did not have its own page yet, so it is mentioned inside the venue where it takes place. |
+
+## Typography, round by round
+
+After several reviews, the underlying problem was that the site read small and thin. Instead of raising sizes at random, I defined a **scale of four categories** distinguished by a combination of traits, not just size:
+
+| Category | Traits |
+|---|---|
+| **Headline** | Lowercase, weight 400, large size |
+| **Label** | Uppercase, weight 700, gold |
+| **Paragraph** | Lowercase, weight 400, light gray |
+| **Interface** | Uppercase, weight 500, white |
+
+<div className="grid md:grid-cols-2 gap-6">
+  <Figure src="/projects/fenixx-eye/escala-antes.jpg" alt="Home page before the type scale: small, thin navigation, label and description" caption="Before: navigation, label and description in thin weight and small size." width={1600} height={1000} />
+  <Figure src="/projects/fenixx-eye/escala-despues.jpg" alt="Home page after the type scale: white navigation, bold gold label and larger description" caption="After: each category is recognizable on its own and the text reads from a distance." width={1600} height={1000} />
+</div>
+
+A useful finding: before blaming color, I measured the text contrast over the home image. It was already **13:1**. The legibility problem was the size and the texture of the photograph, not the color, and it was solved with size and stronger overlays on the image.
+
+## The venue pages
+
+Each venue has its own page, built from a single template that only shows the sections for which there is data: sets, additional space, social links and opening hours.
+
+<Figure
+  src="/projects/fenixx-eye/tfk-hero.jpg"
+  alt="TFK House page: venue mark, headline Donde las ideas se encuentran and a photograph of a band recording"
+  caption="TFK House: the venue mark on top, a large headline and a photograph of a real session."
+  width={1440}
+  height={900}
+/>
+
+The work section gathers live sessions, recording sets and the photo and casting room in a strip you move through with the arrows or your finger.
+
+<Figure
+  src="/projects/fenixx-eye/trabajo.jpg"
+  alt="Our work section: main photograph, list of services and a horizontal strip of sessions"
+  caption="Our work: one main image, three lines naming what they do and a horizontal strip of sessions."
+  width={1600}
+  height={867}
+/>
+
+## Mobile version
+
+I verified the site at five widths (320, 390, 768, 1024 and 1440 px) across all four pages. On touch screens no touch target drops below 44 px and no text drops below 15 px.
+
+<Screens
+  items={[
+    { src: "/projects/fenixx-eye/movil-home.jpg", label: "Home" },
+    { src: "/projects/fenixx-eye/movil-tfk.jpg", label: "TFK House" },
+    { src: "/projects/fenixx-eye/movil-foro.jpg", label: "Foro 11:11" },
+    { src: "/projects/fenixx-eye/movil-casa-negra.jpg", label: "Casa Negra" },
+  ]}
+  width={390}
+  height={900}
+  caption="The four pages at 390 px wide."
+/>
+
+## Build
+
+- **React 19 and Vite**, with React Router.
+- **SEO per page**: a script generates each route's own HTML with its title, description, canonical URL and share preview data (Open Graph), so search engines and WhatsApp read the right tags without running scripts. Includes a sitemap and robots file.
+- **Photographs in three sizes** (640, 1024 and 1440 px) generated with a script, and the font served from the site itself.
+- **Accessibility**: skip link, visible focus, a mobile menu that works with the keyboard and Escape, and respect for "reduce motion".
+- **Automated verification** with Playwright: it walks the pages at all five widths and checks images, overflow, links, focus and contact details. Before every commit the linter, the build and that verification run.
+- **Published on Vercel** with its own domain.
+
+## What I learned
+
+- **Measure before deciding.** The contrast that looked like the problem was not. Measuring it saved a round of adjustments in the wrong direction.
+- **Mobile rules override the base scale.** A size from an earlier revision canceled the new typography on phones. Now I always check the small-screen block when changing sizes.
+- **Scroll snapping on a horizontal strip cancels programmed animations.** It has to be suspended during the gesture and restored afterwards.
+
+## Results and next steps
+
+The site has been live since November 2026 at [fenixxeyeproductions.com](https://fenixxeyeproductions.com) and is registered in Google Search Console. Measurement of visits, speed and contacts is being set up, and I will update this section with real data once there is a meaningful period to report.
