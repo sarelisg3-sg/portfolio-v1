@@ -29,6 +29,13 @@ export function getProject(slug: string, locale: Locale): Project | null {
   };
 }
 
+// Projects are listed newest first. `sortDate` (YYYY-MM) overrides `date` when
+// the displayed date is free text. Projects with neither go last.
+function getSortDate({ frontmatter }: Project): string {
+  const value = frontmatter.sortDate ?? frontmatter.date ?? "";
+  return /^\d{4}-\d{2}/.test(value) ? value : "";
+}
+
 export function getAllProjects(locale: Locale): Project[] {
   const slugs = getProjectSlugs();
   return slugs
@@ -37,9 +44,7 @@ export function getAllProjects(locale: Locale): Project[] {
     .sort((a, b) => {
       if (a.frontmatter.featured && !b.frontmatter.featured) return -1;
       if (!a.frontmatter.featured && b.frontmatter.featured) return 1;
-      const orderA = a.frontmatter.order ?? Number.MAX_SAFE_INTEGER;
-      const orderB = b.frontmatter.order ?? Number.MAX_SAFE_INTEGER;
-      return orderA - orderB;
+      return getSortDate(b).localeCompare(getSortDate(a));
     });
 }
 

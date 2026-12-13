@@ -15,8 +15,10 @@ export interface ProjectFrontmatter {
   locale: Locale;
   title: string;
   tagline: string;
+  /** Shown on the project page. As YYYY-MM it also sets the list position. */
   date?: string;
-  order?: number;
+  /** YYYY-MM sort key, for when `date` is free text. Not displayed. */
+  sortDate?: string;
   status: ProjectStatus;
   type: ProjectType;
   tags: string[];
